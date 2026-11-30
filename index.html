@@ -377,35 +377,53 @@
       transform: translateX(6px);
     }
 
-    .hero-road-line {
-      position: absolute;
-      z-index: 1;
-      right: -5%;
-      bottom: 14%;
-      width: 58%;
-      height: 5px;
-      background: var(--red);
-      transform: skewY(-10deg) scaleX(0);
-      transform-origin: left;
-      opacity: 0;
-      animation: lineDraw 1s .62s var(--ease) forwards;
-      box-shadow: 0 0 28px rgba(225, 6, 0, .2);
-    }
+.hero-road-line {
+  position: absolute;
+  z-index: 1;
+  right: -3%;
+  bottom: clamp(90px, 13vh, 150px);
+  width: clamp(280px, 46vw, 650px);
+  height: clamp(3px, .4vw, 5px);
+  background: var(--red);
+  transform: skewY(-6deg) scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+  animation: lineDraw 1s .62s var(--ease) forwards;
+  box-shadow: 0 0 28px rgba(225, 6, 0, .2);
+}
 
-    @keyframes rise {
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
+@keyframes lineDraw {
+  to {
+    opacity: .9;
+    transform: skewY(-6deg) scaleX(1);
+  }
+}
 
-    @keyframes lineDraw {
-      to {
-        opacity: .9;
-        transform: skewY(-10deg) scaleX(1);
-      }
-    }
+@media (max-width: 1023px) {
+  .hero-road-line {
+    right: -2%;
+    bottom: 12%;
+    width: 52%;
+  }
+}
 
+@media (max-width: 767px) {
+  .hero-road-line {
+    right: -5%;
+    bottom: 12%;
+    width: 110%;
+    height: 4px;
+    transform: skewY(-8deg) scaleX(0);
+  }
+
+  @keyframes lineDraw {
+    to {
+      opacity: .9;
+      transform: skewY(-8deg) scaleX(1);
+    }
+  }
+}
+    
     /* TRUST */
     .trust-strip {
       background: var(--black);
